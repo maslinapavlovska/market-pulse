@@ -1,0 +1,29 @@
+# Market Pulse Task Runner Configuration
+# Run with: yatr start
+
+[settings]
+parallelism = 0
+
+[tasks.install]
+desc = "Install Python dependencies"
+run = ["pip3 install -r requirements.txt"]
+
+[tasks.start]
+desc = "Start the Market Pulse dashboard"
+depends = ["install"]
+run = ["python3 serve.py"]
+
+[tasks.dev]
+desc = "Start with faster refresh (30s)"
+depends = ["install"]
+run = ["python3 serve.py --refresh 30"]
+
+[tasks.fetch]
+desc = "Fetch data once (no server)"
+depends = ["install"]
+run = ["python3 main.py --json -o data.json"]
+
+[tasks.cli]
+desc = "Run CLI mode"
+depends = ["install"]
+run = ["python3 main.py"]

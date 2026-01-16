@@ -40,14 +40,26 @@ Daily financial market summary with AI-powered explanations using local Ollama.
 ### Prerequisites
 
 - Python 3.10+
-- [Ollama](https://ollama.ai) installed and running
-- A model pulled (e.g., `ollama pull llama3.1:8b`)
+- [yatr](https://github.com/cargopete/yatr) task runner (`cargo install yatr`)
+- Optional: [Ollama](https://ollama.ai) for AI analysis
 
-### Install
+### Quick Start
 
 ```bash
 cd market-pulse
-pip install -r requirements.txt
+yatr start
+```
+
+That's it! Opens at http://localhost:8000
+
+### Available Commands
+
+```bash
+yatr start    # Start the dashboard (installs deps automatically)
+yatr dev      # Start with faster refresh (30s)
+yatr fetch    # Fetch data once, no server
+yatr cli      # Run CLI mode with console output
+yatr list     # Show all available tasks
 ```
 
 ### Configure
@@ -58,37 +70,19 @@ Edit `config.py` to:
 - Add/remove RSS feeds
 - Adjust keyword matching
 
-## Usage
+## Manual Usage
 
-### Web Dashboard (Recommended)
+If you prefer not to use yatr:
 
 ```bash
-# Start the development server with live data
+# Install dependencies
+pip install -r requirements.txt
+
+# Start dashboard
 python serve.py
 
-# Custom port and refresh interval
-python serve.py --port 3000 --refresh 120
-```
-
-Then open http://localhost:8000 in your browser.
-
-### CLI Mode
-
-```bash
-# Basic run - streams analysis to console
+# Or run CLI mode
 python main.py
-
-# Output as HTML file
-python main.py --html
-
-# Output as JSON
-python main.py --json
-
-# Use a specific model
-python main.py --model mistral:7b
-
-# Quiet mode (just the analysis)
-python main.py -q
 ```
 
 ## Running Daily (Cron)
@@ -137,6 +131,7 @@ Edit `context_builder.py` to change how the prompt is structured. The `build_sys
 
 ## Files
 
+- `yatr.toml` - Task runner configuration
 - `index.html` - Web dashboard frontend
 - `serve.py` - Development server with auto-refresh
 - `main.py` - CLI entrypoint and orchestration
