@@ -23,7 +23,7 @@ Thumbs.db
 
 # Output files
 market_pulse.html
-*.json
+data.json
 
 # Environment
 .env

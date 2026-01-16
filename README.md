@@ -60,6 +60,20 @@ Edit `config.py` to:
 
 ## Usage
 
+### Web Dashboard (Recommended)
+
+```bash
+# Start the development server with live data
+python serve.py
+
+# Custom port and refresh interval
+python serve.py --port 3000 --refresh 120
+```
+
+Then open http://localhost:8000 in your browser.
+
+### CLI Mode
+
 ```bash
 # Basic run - streams analysis to console
 python main.py
@@ -123,8 +137,10 @@ Edit `context_builder.py` to change how the prompt is structured. The `build_sys
 
 ## Files
 
+- `index.html` - Web dashboard frontend
+- `serve.py` - Development server with auto-refresh
 - `main.py` - CLI entrypoint and orchestration
-- `price_fetcher.py` - Gets prices from CoinGecko and Yahoo Finance
+- `price_fetcher.py` - Gets prices from CoinGecko and Stooq
 - `news_fetcher.py` - Parses RSS feeds, matches news to assets
 - `context_builder.py` - Assembles the LLM prompt
 - `llm.py` - Ollama client
@@ -132,8 +148,8 @@ Edit `context_builder.py` to change how the prompt is structured. The `build_sys
 
 ## Notes
 
-- CoinGecko free tier: ~30 calls/min
-- Yahoo Finance: no official API, may occasionally fail
+- CoinGecko free tier: ~30 calls/min (crypto prices)
+- Stooq: free, no API key required (stocks & commodities)
 - RSS feeds: some may block or rate-limit
 - News matching is keyword-based (simple but works)
 
@@ -142,6 +158,6 @@ Edit `context_builder.py` to change how the prompt is structured. The `build_sys
 Ideas for improvement:
 - [ ] Add embeddings-based news matching (more accurate than keywords)
 - [ ] Historical data storage for trend analysis
-- [ ] Web frontend with charts
+- [ ] Add charts to the web dashboard
 - [ ] Telegram/Discord bot for daily delivery
 - [ ] Sentiment analysis on news
